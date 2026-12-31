@@ -56,4 +56,4 @@ Versão com dados fictícios concluída.
 
 ---
 
-**Caio Felipe** · [LinkedIn](https://www.linkedin.com/in/caiofelipez)
+**Caio Felipe** · [LinkedIn](https://www.linkedin.com/in/caiofreitas-)
