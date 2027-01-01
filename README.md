@@ -6,7 +6,7 @@ Dashboard de abordagens operacionais no Looker Studio, com dados coletados por G
 
 🔗 **[Abrir o dashboard interativo](https://datastudio.google.com/reporting/ddc1de6f-2510-4faa-98a6-2b43a5152661)**
 
-[![Visão geral do dashboard](Imagens/dashboard-geral.pdf)](https://datastudio.google.com/reporting/ddc1de6f-2510-4faa-98a6-2b43a5152661)
+[![Visão geral do dashboard](Imagens/dashboard-geral.png)](https://datastudio.google.com/reporting/ddc1de6f-2510-4faa-98a6-2b43a5152661)
 
 ## Sobre o projeto
 
@@ -19,7 +19,7 @@ O painel permite acompanhar os indicadores por período, instrutor e tipo de abo
 - Quais motoristas são abordados mais de uma vez (reincidência)?
 - Qual a adesão ao aplicativo e por que parte da equipe não o utiliza?
 
-![Visão filtrada por instrutor](Imagens/dashboard-por-instrutor.pdf)
+![Visão filtrada por instrutor](Imagens/dashboard-por-instrutor.png)
 
 ## O que a análise mostra e o que fazer com isso
 
@@ -37,18 +37,26 @@ Google Forms (coleta) → Google Sheets (base de dados) → Looker Studio (dashb
 ## Estrutura do repositório
 
 ```
-├── dados/abordagens_ficticias.csv       # base fictícia do dashboard
-├── scripts/gerar_dados_ficticios.py     # script que gera o CSV
-├── imagens/                             # prints do dashboard
-├── docs/dicionario-de-dados.md          # descrição das colunas e indicadores
+├── Dados/abordagens_ficticias.csv       # base fictícia usada no dashboard
+├── Docs/dicionario-de-dados.md          # descrição das colunas e indicadores
+├── Imagens/                             # telas do dashboard (PNG e PDF)
+├── scripts/gerar_dados_ficticios.py     # gera uma base fictícia equivalente
 └── README.md
 ```
 
 ## Como reproduzir
 
-1. Rode `scripts/gerar_dados_ficticios.py` (ou use o CSV que já está em `dados/`).
+1. Use o arquivo `Dados/abordagens_ficticias.csv`, que é a base do painel publicado.
 2. Importe o CSV em uma planilha do Google Sheets.
 3. Conecte a planilha ao Looker Studio e monte os gráficos.
+
+Para gerar outra base com a mesma estrutura (requer Python 3, sem bibliotecas externas):
+
+```bash
+python scripts/gerar_dados_ficticios.py
+```
+
+O arquivo sai em `Dados/abordagens_geradas.csv`. Os totais gerais são os mesmos do painel, mas as linhas e os cruzamentos (por instrutor ou por mês) são diferentes.
 
 ## Status
 
@@ -56,4 +64,4 @@ Versão com dados fictícios concluída.
 
 ---
 
-**Caio Felipe** · [LinkedIn](https://www.linkedin.com/in/caiofreitas-lab)
+**Caio Felipe** · [Portfólio](https://caiofreitas.com.br) · [LinkedIn](https://www.linkedin.com/in/caiofreitas-lab)

@@ -1,6 +1,6 @@
 # Dicionário de dados
 
-Descrição das colunas de `dados/abordagens_ficticias.csv` e dos indicadores calculados no painel. Todos os dados são fictícios.
+Descrição das colunas de `Dados/abordagens_ficticias.csv` e dos indicadores calculados no painel. Todos os dados são fictícios.
 
 ## Colunas da base
 
@@ -30,4 +30,4 @@ Descrição das colunas de `dados/abordagens_ficticias.csv` e dos indicadores ca
 
 - Um mesmo motorista pode aparecer em várias linhas, uma por abordagem. É isso que permite medir a reincidência.
 - O gráfico mensal mostra os últimos 12 meses e não responde ao filtro de data da página.
-- A base é gerada por `scripts/gerar_dados_ficticios.py`, com semente fixa, então o resultado é sempre o mesmo.
+- `scripts/gerar_dados_ficticios.py` gera uma base equivalente, com semente fixa: a mesma estrutura e os mesmos totais gerais, mas linhas diferentes das do arquivo publicado.
