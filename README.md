@@ -1,25 +1,44 @@
-# Dashboard-Dados-Operacionais
+<div align="center">
 
-Dashboard de abordagens operacionais no Looker Studio, com dados coletados por Google Forms e organizados no Google Sheets.
+# Dashboard de Abordagens Operacionais
 
-> **Dados fictícios:** a base deste repositório foi gerada por script e mantém a estrutura da base real. O projeto é inspirado em um caso real, sem expor informações da empresa ou das pessoas envolvidas.
+**Abordagens a motoristas reunidas em um painel, para acompanhar por período, instrutor e tipo e apoiar decisões.**
 
-🔗 **[Abrir o dashboard interativo](https://datastudio.google.com/reporting/ddc1de6f-2510-4faa-98a6-2b43a5152661)**
+![Looker Studio](https://img.shields.io/badge/Looker_Studio-4285F4?logo=looker&logoColor=white)
+![Google Sheets](https://img.shields.io/badge/Google_Sheets-34A853?logo=googlesheets&logoColor=white)
+![Google Forms](https://img.shields.io/badge/Google_Forms-7248B9?logo=googleforms&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
 
-[![Visão geral do dashboard](Imagens/dashboard-geral.png)](https://datastudio.google.com/reporting/ddc1de6f-2510-4faa-98a6-2b43a5152661)
+### [Acessar o dashboard](https://datastudio.google.com/reporting/ddc1de6f-2510-4faa-98a6-2b43a5152661)
+
+<a href="https://datastudio.google.com/reporting/ddc1de6f-2510-4faa-98a6-2b43a5152661"><img src="Imagens/dashboard-geral.png" alt="Visão geral do dashboard, com totais, gráficos por instrutor e por tipo de abordagem" width="100%"></a>
+
+</div>
 
 ## Sobre o projeto
 
 Ao ingressar na empresa, percebi que os dados operacionais estavam espalhados em várias planilhas e sistemas, o que dificultava transformá-los em informação para decisão. Conversei com a gerência e propus centralizá-los em um painel claro, para gestores e equipe operacional.
 
-O painel permite acompanhar os indicadores por período, instrutor e tipo de abordagem, e responde:
+> **Dados fictícios:** a base deste repositório foi gerada por script e mantém a estrutura da base real. O projeto é inspirado em um caso real, sem expor informações da empresa ou das pessoas envolvidas.
 
-- Quantas abordagens cada instrutor realizou por mês?
-- Quais tipos de abordagem são mais frequentes?
-- Quais motoristas são abordados mais de uma vez (reincidência)?
-- Qual a adesão ao aplicativo e por que parte da equipe não o utiliza?
+## Telas
 
-![Visão filtrada por instrutor](Imagens/dashboard-por-instrutor.png)
+### Visão geral
+
+![Painel completo](Imagens/dashboard-geral.png)
+
+### Filtro por instrutor
+
+![Painel filtrado por instrutor](Imagens/dashboard-por-instrutor.png)
+
+## Funcionalidades
+
+- **Filtros:** período, instrutor e tipo de abordagem.
+- **Indicadores:** total de abordagens, motoristas únicos, uso do aplicativo e média por instrutor.
+- **Evolução mensal:** abordagens por instrutor nos últimos 12 meses.
+- **Reincidência:** lista dos motoristas mais abordados.
+- **Adesão ao aplicativo:** quem usa e os motivos de quem não usa.
 
 ## O que a análise mostra e o que fazer com isso
 
@@ -32,25 +51,35 @@ Interpretação dos dados fictícios (nov/2025 a out/2026). Os padrões são ilu
 
 ## Tecnologias
 
-Google Forms (coleta) → Google Sheets (base de dados) → Looker Studio (dashboard). Python para gerar os dados fictícios.
+| Tecnologia | Uso no projeto |
+| --- | --- |
+| Google Forms | Coleta dos registros |
+| Google Sheets | Base de dados |
+| Looker Studio | Dashboard, filtros e campos calculados |
+| Python | Geração de uma base fictícia para reprodução |
 
-## Estrutura do repositório
+## Destaques técnicos
 
+| Desafio | Solução |
+| --- | --- |
+| Publicar sem expor pessoas ou a empresa | Base inteiramente fictícia, com a estrutura da real |
+| Identificar reincidência | Uma linha por abordagem e contagem por motorista |
+| Permitir que outra pessoa reproduza | Script em Python com semente fixa, sem bibliotecas externas |
+| Deixar os números compreensíveis | Dicionário de dados com colunas e fórmulas dos indicadores |
+
+## Como executar
+
+O painel abre direto pelo [link](https://datastudio.google.com/reporting/ddc1de6f-2510-4faa-98a6-2b43a5152661). Para montar uma cópia:
+
+```bash
+git clone https://github.com/caiofreitas-lab/Dashboard-Dados-Operacionais.git
+cd Dashboard-Dados-Operacionais
 ```
-├── Dados/abordagens_ficticias.csv       # base fictícia usada no dashboard
-├── Docs/dicionario-de-dados.md          # descrição das colunas e indicadores
-├── Imagens/                             # telas do dashboard (PNG e PDF)
-├── scripts/gerar_dados_ficticios.py     # gera uma base fictícia equivalente
-└── README.md
-```
 
-## Como reproduzir
+1. Importe `Dados/abordagens_ficticias.csv`, a base do painel publicado, em uma planilha do Google Sheets.
+2. Conecte a planilha ao Looker Studio e monte os gráficos.
 
-1. Use o arquivo `Dados/abordagens_ficticias.csv`, que é a base do painel publicado.
-2. Importe o CSV em uma planilha do Google Sheets.
-3. Conecte a planilha ao Looker Studio e monte os gráficos.
-
-Para gerar outra base com a mesma estrutura (requer Python 3, sem bibliotecas externas):
+Para gerar outra base com a mesma estrutura (requer Python 3):
 
 ```bash
 python scripts/gerar_dados_ficticios.py
@@ -58,10 +87,23 @@ python scripts/gerar_dados_ficticios.py
 
 O arquivo sai em `Dados/abordagens_geradas.csv`. Os totais gerais são os mesmos do painel, mas as linhas e os cruzamentos (por instrutor ou por mês) são diferentes.
 
-## Status
+## Estrutura
 
-Versão com dados fictícios concluída.
+```
+├── Dados/abordagens_ficticias.csv       base fictícia usada no dashboard
+├── Docs/dicionario-de-dados.md          colunas e indicadores
+├── Imagens/                             telas do dashboard (PNG e PDF)
+└── scripts/gerar_dados_ficticios.py     gera uma base fictícia equivalente
+```
 
----
+## Créditos
 
-**Caio Felipe** · [Portfólio](https://caiofreitas.com.br) · [LinkedIn](https://www.linkedin.com/in/caiofreitas-lab)
+- Script de geração dos dados e documentação feitos com apoio de IA (Claude).
+
+## Autor
+
+**Caio Felipe Freitas Silva**
+
+[Portfólio](https://caiofreitas.com.br) · [LinkedIn](https://www.linkedin.com/in/caiofreitas-lab) · [GitHub](https://github.com/caiofreitas-lab)
+
+Distribuído sob a licença [MIT](LICENSE).
